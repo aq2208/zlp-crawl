@@ -1,0 +1,10 @@
+requests
+beautifulsoup4
+pandas
+matplotlib
+plotly
+jinja2
+httpx
+anthropic
+praw
+google-api-python-client

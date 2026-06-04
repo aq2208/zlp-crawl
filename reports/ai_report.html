@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-Powered News Briefing — 2026-06-05</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f0f2f5;
+      color: #2d3748;
+      line-height: 1.6;
+    }
+
+    /* ── Dark header ── */
+    header {
+      background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+      color: #fff;
+      padding: 36px 48px 32px;
+      border-bottom: 4px solid #4299e1;
+    }
+    header h1 { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.5px; }
+    header .meta {
+      margin-top: 8px;
+      opacity: 0.65;
+      font-size: 0.85rem;
+      display: flex;
+      gap: 20px;
+    }
+    header .meta span::before { content: "• "; }
+    header .meta span:first-child::before { content: ""; }
+
+    /* ── Layout ── */
+    main { max-width: 1000px; margin: 36px auto; padding: 0 24px 60px; }
+
+    section { margin-bottom: 40px; }
+
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #1a202c;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #4299e1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ── Executive summary ── */
+    .summary-box {
+      background: #fff;
+      border-radius: 10px;
+      padding: 24px 28px;
+      box-shadow: 0 1px 6px rgba(0,0,0,.08);
+      white-space: pre-line;
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+
+    /* ── Trend cards ── */
+    .trend-grid {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .trend-card {
+      flex: 1 1 260px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px 22px;
+      box-shadow: 0 1px 6px rgba(0,0,0,.08);
+      border-top: 4px solid #4299e1;
+    }
+    .trend-card.confidence-high  { border-top-color: #48bb78; }
+    .trend-card.confidence-medium{ border-top-color: #ed8936; }
+    .trend-card.confidence-low   { border-top-color: #fc8181; }
+
+    .trend-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .trend-card .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .confidence-high  .badge { background: #c6f6d5; color: #276749; }
+    .confidence-medium .badge { background: #feebc8; color: #7b341e; }
+    .confidence-low   .badge { background: #fed7d7; color: #742a2a; }
+    .trend-card .evidence { font-size: 0.85rem; color: #718096; }
+
+    /* ── Sentiment badge ── */
+    .sentiment-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 22px 26px;
+      box-shadow: 0 1px 6px rgba(0,0,0,.08);
+    }
+    .sentiment-indicator {
+      flex-shrink: 0;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 900;
+    }
+    .sentiment-positive { background: #c6f6d5; color: #276749; }
+    .sentiment-neutral  { background: #e2e8f0; color: #4a5568; }
+    .sentiment-negative { background: #fed7d7; color: #742a2a; }
+    .sentiment-text h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+    .sentiment-text p  { font-size: 0.9rem; color: #718096; }
+
+    /* ── Articles table ── */
+    .table-wrap {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 1px 6px rgba(0,0,0,.08);
+    }
+    table { width: 100%; border-collapse: collapse; }
+    thead th {
+      background: #2d3748;
+      color: #fff;
+      padding: 11px 16px;
+      text-align: left;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    tbody td {
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      border-bottom: 1px solid #edf2f7;
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) td { background: #f7fafc; }
+    tbody tr:hover td { background: #ebf8ff; }
+
+    .source-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+    .source-hn  { background: #fff0e6; color: #c05621; }
+    .source-bbc { background: #ebf8ff; color: #2b6cb0; }
+
+    .score-pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #4299e1;
+    }
+
+    a { color: #4299e1; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 0.8rem;
+      color: #a0aec0;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>AI-Powered News Briefing — 2026-06-05</h1>
+  <div class="meta">
+    <span>2026-06-05</span>
+    <span>45 articles</span>
+    <span>AI analysis: Mock data (set ANTHROPIC_API_KEY to enable)</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- ── Section 1: Executive Summary ─────────────────────────────────── -->
+  <section>
+    <h2>Executive Summary</h2>
+    <div class="summary-box">• **AI dominates the technology agenda**: Multiple stories across both sources
+  cover AI model releases, infrastructure investment, and workforce impact,
+  suggesting AI adoption has moved from hype to mainstream business priority.
+
+• **Macro risks create market uncertainty**: Climate events, geopolitical summits,
+  and inflation data are shaping financial markets and policy decisions globally,
+  with investors watching central bank signals closely.
+
+• **Human ingenuity continues to advance science**: From Alzheimer's research to
+  open-source developer tools, today's news reflects ongoing progress in medicine,
+  software, and community-driven innovation.</div>
+  </section>
+
+  <!-- ── Section 2: Top Trends ─────────────────────────────────────────── -->
+  <section>
+    <h2>Top Trends</h2>
+    <div class="trend-grid">
+      
+      <div class="trend-card confidence-high">
+        <div class="badge">high confidence</div>
+        <h3>AI Reshaping Work and Technology</h3>
+        <p class="evidence">Multiple HN stories on LLM tooling, BBC coverage of tech layoffs driven by automation, enterprise AI deployments.</p>
+      </div>
+      
+      <div class="trend-card confidence-high">
+        <div class="badge">high confidence</div>
+        <h3>Climate and Energy Crisis Intensifying</h3>
+        <p class="evidence">European heatwave record, UN climate emergency summit, nuclear/data center power demand stories.</p>
+      </div>
+      
+      <div class="trend-card confidence-medium">
+        <div class="badge">medium confidence</div>
+        <h3>Global Economic Rebalancing</h3>
+        <p class="evidence">Market rally on inflation data, central bank policy signals, shifting supply chains reported across sources.</p>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- ── Section 3: Sentiment ───────────────────────────────────────────── -->
+  <section>
+    <h2>Overall Sentiment</h2>
+    <div class="sentiment-row">
+      <div class="sentiment-indicator sentiment-neutral">
+        ~
+      </div>
+      <div class="sentiment-text">
+        <h3>Neutral</h3>
+        <p>Today's news is a balanced mix of technological optimism (AI advances, scientific breakthroughs) and ongoing concerns (climate, economic uncertainty, workforce disruption), resulting in an overall neutral tone.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Section 4: Articles Table ─────────────────────────────────────── -->
+  <section>
+    <h2>All Articles (45 total)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Title</th>
+            <th>Source</th>
+            <th>Score / Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td>1</td>
+            <td>
+              
+                <a href="https://blog.cloudflare.com/voidzero-joins-cloudflare/" target="_blank">VoidZero Is Joining Cloudflare</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 363</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>2</td>
+            <td>
+              
+                <a href="https://github.com/huawei-csl/KVarN" target="_blank">KVarN: Native vLLM KV-cache quantization back end by Huawei</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 46</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>3</td>
+            <td>
+              
+                <a href="https://www.fieggen.com/shoelace/secureknot.htm" target="_blank">Ian's Secure Shoelace Knot</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 270</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>4</td>
+            <td>
+              
+                <a href="https://derwiki.medium.com/now-is-the-best-time-to-be-a-duct-tape-engineer-eefc1d141c23" target="_blank">Now Is the Best Time to Be a Duct Tape Engineer</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 48</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>5</td>
+            <td>
+              
+                <a href="https://maxleiter.com/blog/weights" target="_blank">They’re made out of weights</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 1165</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>6</td>
+            <td>
+              
+                <a href="https://www.ycombinator.com/companies/zettascale/jobs/O9S1vqO-founding-engineer-fpga-rtl-asic-architect" target="_blank">Zettascale (YC S24) Is Hiring Founding FPGA Engineers</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                —
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>7</td>
+            <td>
+              
+                <a href="https://momentsingraphics.de/Siggraph2026.html" target="_blank">Gaussian Point Splatting</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 134</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>8</td>
+            <td>
+              
+                <a href="https://en.wikipedia.org/wiki/U.S._Army_Corps_of_Engineers_Bay_Model" target="_blank">U.S. Army Corps of Engineers Bay Model</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 139</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>9</td>
+            <td>
+              
+                <a href="https://www.designboom.com/design/3d-printed-book-manual-darius-ou-benson-chong/" target="_blank">3D-printed book turns its own G-code into raised lettering</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 29</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>10</td>
+            <td>
+              
+                <a href="https://electrek.co/2026/05/20/in-a-first-wind-solar-generated-more-power-than-gas-globally-april-2026/" target="_blank">In a first, wind and solar generated more power than gas globally in April 2026</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 212</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>11</td>
+            <td>
+              
+                <a href="https://elixir-lang.org/blog/2026/06/03/elixir-v1-20-0-released/" target="_blank">Elixir v1.20: Now a gradually typed language</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 911</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>12</td>
+            <td>
+              
+                <a href="https://www.france24.com/en/culture/20260604-french-iranian-author-marjane-satrapi-author-of-persepolis-dies-at-56" target="_blank">French-Iranian author Marjane Satrapi, author of 'Persepolis', dies at 56</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 300</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>13</td>
+            <td>
+              
+                <a href="https://www.erdosproblems.com/forum/thread/blog:6" target="_blank">Sum-product, unit distances, and number fields</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 4</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>14</td>
+            <td>
+              
+                <a href="https://github.com/remysucre/prela" target="_blank">Show HN: Prela – Purely Algebraic Relation Combinators</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 37</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>15</td>
+            <td>
+              
+                <a href="https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemma-4-12b/" target="_blank">Gemma 4 12B: A unified, encoder-free multimodal model</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 963</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>16</td>
+            <td>
+              
+                <a href="https://tesseractanalytics.ai/" target="_blank">Show HN: Open Terminal – A Bloomberg Style App for Research</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 5</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>17</td>
+            <td>
+              
+                <a href="https://www.tumblr.com/dreaminginthedeepsouth/817865966907228160/darren-oconnor-timnit-gebru-was-fired-from" target="_blank">The LLM warnings Google fired Timnit Gebru over have all come true</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 62</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>18</td>
+            <td>
+              
+                <a href="https://kasra.blog/blog/i-spent-1500-seeing-if-llms-could-hack-my-app/" target="_blank">I built a vulnerable app and spent $1,500 seeing if LLMs could hack it</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 332</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>19</td>
+            <td>
+              
+                <a href="https://www.theatlantic.com/philosophy/2026/06/no-artificial-intelligence-is-not-conscious/687378/" target="_blank">Artificial intelligence is not conscious</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 635</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>20</td>
+            <td>
+              
+                <a href="https://apnews.com/article/notre-dame-dig-treasures-paris-archaeology-roman-dae41f792c1402faf32a87c154cc9a77" target="_blank">Under Notre Dame, a 'dig of the century' unearths 1,700 years of history</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 132</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>21</td>
+            <td>
+              
+                <a href="https://boxes.dev" target="_blank">Show HN: Boxes.dev: ditch localhost; run Claude Code and Codex in the cloud</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 44</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>22</td>
+            <td>
+              
+                <a href="https://havenweb.org/2026/05/28/retro-tech.html" target="_blank">Retro-Tech Parenting</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 3</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>23</td>
+            <td>
+              
+                <a href="https://www.404media.co/google-employees-internally-share-memes-about-how-its-ai-sucks/" target="_blank">Google Employees Internally Share Memes About How Its AI Sucks</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 106</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>24</td>
+            <td>
+              
+                <a href="https://aoav.org.uk/2026/military-experts-or-arms-industry-insiders-uk-media-fails-to-disclose-defence-sector-links-in-nearly-60-of-cases/" target="_blank">UK media fails to disclose defence sector links in nearly 60% of cases</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 339</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>25</td>
+            <td>
+              
+                <a href="https://www.anthropic.com/engineering/how-we-contain-claude" target="_blank">The ways we contain Claude across products</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 194</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>26</td>
+            <td>
+              
+                <a href="https://burntsushi.net/encephalitis/" target="_blank">I was recently diagnosed with anti-NMDA receptor encephalitis</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 702</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>27</td>
+            <td>
+              
+                <a href="https://simonwillison.net/2026/Jun/3/uber-caps-usage/" target="_blank">Uber's $1,500/month AI limit is a useful signal for AI tool pricing</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 574</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>28</td>
+            <td>
+              
+                <a href="https://fagnerbrack.com/learn-sql-once-use-it-for-30-years-9aceb0bdee03" target="_blank">Learn SQL Once, Use It for 30 Years</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 214</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>29</td>
+            <td>
+              
+                <a href="https://blog.hellas.ai/blog/thunderbolt-ibverbs/" target="_blank">thunderbolt-ibverbs: We have InfiniBand at home</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 100</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>30</td>
+            <td>
+              
+                <a href="https://www.dailycal.org/news/campus/academics/failing-grades-soar-as-professors-see-greater-ai-usage-dwindling-math-skills-in-uc-berkeley/article_16fad0bf-02cb-4b8c-8d88-888ffd9f8608.html" target="_blank">Failing grades soar with AI usage, dwindling math skills in Berkeley CS classes</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-hn">HN</span>
+              
+            </td>
+            <td>
+              
+                <span class="score-pill">&#9650; 576</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>31</td>
+            <td>
+              
+                <a href="https://www.bbc.com/news/articles/cg4p69gzd4po?at_medium=RSS&at_campaign=rss" target="_blank">Royal Navy crew killed in helicopter crash named</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-bbc">BBC</span>
+              
+            </td>
+            <td>
+              
+                Thu, 04 Jun 2026
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>32</td>
+            <td>
+              
+                <a href="https://www.bbc.com/news/articles/c1e2ww900zno?at_medium=RSS&at_campaign=rss" target="_blank">Starmer accuses Musk of trying to whip up division over Henry Nowak murder</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-bbc">BBC</span>
+              
+            </td>
+            <td>
+              
+                Thu, 04 Jun 2026
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>33</td>
+            <td>
+              
+                <a href="https://www.bbc.com/news/articles/cn0pl0wvvz0o?at_medium=RSS&at_campaign=rss" target="_blank">Trump hits back at 'unpatriotic' vote after House rebukes him over Iran</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-bbc">BBC</span>
+              
+            </td>
+            <td>
+              
+                Thu, 04 Jun 2026
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>34</td>
+            <td>
+              
+                <a href="https://www.bbc.com/news/articles/c052343r812o?at_medium=RSS&at_campaign=rss" target="_blank">Hezbollah rejects renewed ceasefire agreed by Israel and Lebanon</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-bbc">BBC</span>
+              
+            </td>
+            <td>
+              
+                Thu, 04 Jun 2026
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>35</td>
+            <td>
+              
+                <a href="https://www.bbc.com/news/articles/cn4p4yllq1lo?at_medium=RSS&at_campaign=rss" target="_blank">Man shot with crossbow on university campus</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-bbc">BBC</span>
+              
+            </td>
+            <td>
+              
+                Thu, 04 Jun 2026
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>36</td>
+            <td>
+              
+                <a href="https://www.bbc.com/news/articles/c4g0nnj51jyo?at_medium=RSS&at_campaign=rss" target="_blank">Oscar-nominated Persepolis author Marjane Satrapi dies aged 56</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-bbc">BBC</span>
+              
+            </td>
+            <td>
+              
+                Thu, 04 Jun 2026
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>37</td>
+            <td>
+              
+                <a href="https://www.bbc.com/news/articles/cx21rr51z1eo?at_medium=RSS&at_campaign=rss" target="_blank">Harry and Meghan share new photos to celebrate Lilibet's fifth birthday</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-bbc">BBC</span>
+              
+            </td>
+            <td>
+              
+                Thu, 04 Jun 2026
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>38</td>
+            <td>
+              
+                <a href="https://www.bbc.com/news/articles/cg7pl7zj024o?at_medium=RSS&at_campaign=rss" target="_blank">Woman falsely identified as officer in Nowak case 'scared for safety'</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-bbc">BBC</span>
+              
+            </td>
+            <td>
+              
+                Thu, 04 Jun 2026
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>39</td>
+            <td>
+              
+                <a href="https://www.bbc.com/news/articles/c9d37dl139eo?at_medium=RSS&at_campaign=rss" target="_blank">'Nothing left to chance' for Bayeux Tapestry's journey to London</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-bbc">BBC</span>
+              
+            </td>
+            <td>
+              
+                Thu, 04 Jun 2026
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>40</td>
+            <td>
+              
+                <a href="https://www.bbc.com/news/articles/cvgz22w4g9zo?at_medium=RSS&at_campaign=rss" target="_blank">Exams watchdog warns of rise in high-tech cheating</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-bbc">BBC</span>
+              
+            </td>
+            <td>
+              
+                Thu, 04 Jun 2026
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>41</td>
+            <td>
+              
+                <a href="https://www.bbc.com/news/articles/cd7p11010g5o?at_medium=RSS&at_campaign=rss" target="_blank">Bondi Beach shooting hero charged with assault</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-bbc">BBC</span>
+              
+            </td>
+            <td>
+              
+                Thu, 04 Jun 2026
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>42</td>
+            <td>
+              
+                <a href="https://www.bbc.com/news/videos/c4g4n4nzl2yo?at_medium=RSS&at_campaign=rss" target="_blank">Robodogs and helicopters: One Mexican city's approach to World Cup security</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-bbc">BBC</span>
+              
+            </td>
+            <td>
+              
+                Thu, 04 Jun 2026
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>43</td>
+            <td>
+              
+                <a href="https://www.bbc.com/news/articles/cg7p8n9g2klo?at_medium=RSS&at_campaign=rss" target="_blank">What a hair loss breakthrough could mean for women like me</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-bbc">BBC</span>
+              
+            </td>
+            <td>
+              
+                Wed, 03 Jun 2026
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>44</td>
+            <td>
+              
+                <a href="https://www.bbc.com/news/articles/c152ev87keqo?at_medium=RSS&at_campaign=rss" target="_blank">Our estate was labelled a war zone after the riot - but the reality is very different</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-bbc">BBC</span>
+              
+            </td>
+            <td>
+              
+                Thu, 04 Jun 2026
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td>45</td>
+            <td>
+              
+                <a href="https://www.bbc.com/news/articles/c15215lz3k0o?at_medium=RSS&at_campaign=rss" target="_blank">'I lost thousands in savings': The home buyers hit by Lifetime ISA penalties</a>
+              
+            </td>
+            <td>
+              
+                <span class="source-badge source-bbc">BBC</span>
+              
+            </td>
+            <td>
+              
+                Thu, 04 Jun 2026
+              
+            </td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer>Powered by Claude AI &nbsp;|&nbsp; Generated with Python + BeautifulSoup + Jinja2</footer>
+
+</body>
+</html>
