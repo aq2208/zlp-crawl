@@ -50,14 +50,20 @@ The understanding is more important than the output.
 
 ## How Each Phase Works
 
-Every phase follows the same pattern:
+Every phase follows the same pattern — in this exact order:
 
-1. **Read the script** — open the `.py` file and read it top to bottom. Every script
-   is heavily commented to explain the why, not just the what.
-2. **Run it** — `python3 lessons/XX/NN_script.py`
-3. **Modify it** — change one small thing and re-run. This is where learning happens.
-4. **Copy the Obsidian note** — open `OBSIDIAN_NOTE.md` in each folder and paste it
-   into your Obsidian vault.
+1. **Run the script first** — `python3 lessons/XX/NN_script.py`. See the output before
+   reading the code. This gives you a mental picture of what the code is supposed to do.
+2. **Read the code** — now go through the `.py` file line by line. Every script is
+   heavily commented to explain the why, not just the what. The output you just saw
+   makes the code easier to follow.
+3. **Modify and re-run** — change one small thing (a number, a URL, a filter) and
+   re-run. See what breaks or changes. This is where real understanding forms.
+4. **Do the exercises** — write code from scratch without copying the lesson scripts.
+   This is the real test of whether you understood or just watched.
+5. **Copy the Obsidian note last** — open `OBSIDIAN_NOTE.md` and paste it into your
+   vault. The note is a summary of what you just learned, not a way to learn it.
+   It means more — and sticks better — after you have done the work.
 
 ---
 
